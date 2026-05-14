@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #0A1628;
+    color: #ffffff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0F1D32;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2563EB;
+    border-radius: 3px;
+  }
+
+  ::selection {
+    background: rgba(37, 99, 235, 0.4);
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:bg-white/10 hover:border-white/20 hover:shadow-lg hover:shadow-electric/10;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 bg-electric text-white font-semibold rounded-xl 
+           transition-all duration-300 
+           hover:bg-electric-light hover:shadow-lg hover:shadow-electric/30 
+           active:scale-95 
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-white/10 text-white font-semibold rounded-xl border border-white/20
+           transition-all duration-300 
+           hover:bg-white/20 hover:border-white/30
+           active:scale-95;
+  }
+
+  .btn-danger {
+    @apply px-6 py-3 bg-red-500/20 text-red-400 font-semibold rounded-xl border border-red-500/30
+           transition-all duration-300 
+           hover:bg-red-500/30
+           active:scale-95;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white 
+           placeholder-white/40 
+           focus:outline-none focus:border-electric focus:ring-1 focus:ring-electric/50
+           transition-all duration-300;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-electric-glow via-electric to-blue-400 bg-clip-text text-transparent;
+  }
+
+  .hero-gradient {
+    background: radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 20% 80%, rgba(99, 102, 241, 0.08) 0%, transparent 50%);
+  }
+
+  .risk-low { @apply bg-risk-low/20 text-risk-low border-risk-low/30; }
+  .risk-medium { @apply bg-risk-medium/20 text-risk-medium border-risk-medium/30; }
+  .risk-high { @apply bg-risk-high/20 text-risk-high border-risk-high/30; }
+  .risk-critical { @apply bg-risk-critical/20 text-risk-critical border-risk-critical/30 animate-pulse; }
+
+  .page-container {
+    @apply min-h-screen pt-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto;
+  }
+
+  .section-title {
+    @apply text-3xl sm:text-4xl font-bold mb-2;
+  }
+
+  .section-subtitle {
+    @apply text-white/60 text-lg mb-8;
+  }
+
+  .chat-bubble {
+    @apply p-4 rounded-2xl max-w-[80%] animate-slide-up;
+  }
+
+  .chat-bubble-ai {
+    @apply chat-bubble bg-white/5 border border-white/10 self-start rounded-bl-none;
+  }
+
+  .chat-bubble-user {
+    @apply chat-bubble bg-electric/20 border border-electric/30 self-end rounded-br-none;
+  }
+
+  .spinner {
+    @apply w-8 h-8 border-4 border-white/20 border-t-electric rounded-full animate-spin;
+  }
+
+  .floating-orb {
+    @apply absolute rounded-full blur-3xl opacity-20 animate-float;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Mapbox overrides */
+.mapboxgl-map {
+  border-radius: 1rem;
+}
+
+.mapboxgl-popup-content {
+  background: #162A46 !important;
+  color: white !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  padding: 12px 16px !important;
+}
+
+.mapboxgl-popup-tip {
+  border-top-color: #162A46 !important;
+}
+
+/* Google Maps overrides */
+.gm-style .gm-style-iw-d {
+  overflow: auto !important;
+}
+
+.gm-style .gm-style-iw-c {
+  background: #162A46 !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  border-radius: 12px !important;
+  padding: 4px !important;
+}
